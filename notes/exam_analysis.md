@@ -144,7 +144,7 @@ unresolved_items:
 | 36 | CPI vs. GDP 디플레이터 | 2025S Q22, 2019S Q18 | Kawasaki 로봇 가격 10% 인상 → 디플레이터↑, CPI 불변 = T (2019S Q18) | `ch24-04-2` |
 | 37 | CPI의 문제점 | 2025S Q21, 2019S Q25 | 옳은 것 = ③ "misses introduction of new goods", ④ "overstates increases in the cost of living" (2019S Q25) | `ch24-03` |
 | 38 | CPI로 과거 가격 환산 | 2019S Q6 | 60,000 dollars | `ch24-05` |
-| 39 | CPI vs. PCE | 2025S Q23 | 원본 정답 없음 (노트에 PCE 내용 없음) | — |
+| 39 | CPI vs. PCE | 2025S Q23 | 원본 정답 없음 (LN·요약자료에 PCE 없음, 학생 필기 보충만 있음) | `ch24-hw-2` |
 | 40 | 따라잡기 효과 | 2019S Q5 | catch-up | `ch25-08-2` |
 | 41 | 맬서스 / 인구 증가 | 2019S Q7, Q26 | Malthus / 틀린 서술 = ② "Population growth has no effect on the capital stock." | `ch25-08-9` |
 | 42 | 해외직접투자 | 2019S Q8 | Foreign Direct Investment | `ch25-08-3` |

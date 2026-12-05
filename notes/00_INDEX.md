@@ -2,6 +2,7 @@
 title: "경제학개론 노트 색인 (INDEX)"
 source_file:
   - "Lecture Note/Lecture Note-KR/ (13, 14, 21, 23, 24, 25장)"
+  - "Lecture Note/Lecture Note-Eng/Ch 15 Monopoly.pdf (15장, 영문판만 있음)"
   - "summary/ (요약자료 PPTX)"
   - "경제개기출/ (기출문제)"
   - "경제개필기노트_261203_155015 (3).pdf (학생 필기 A)"
@@ -10,9 +11,9 @@ subject: "경제학개론 (HSS.20159) — 맨큐의 경제학. 시험범위 13�
 total_pages: "장별 노트 7개 + 기출 노트 5개 + 기출 분석 1개"
 language: "ko"
 keywords: [색인, index, 경제학개론, 맨큐, 생산의 비용, 경쟁시장, 독점, 소비자선택, 국민소득, GDP, 생계비, CPI, 생산과 성장, 기출문제]
-conversion_status: "complete — 15장만 partial (Lecture Note 없음, 요약자료 + 학생 필기로 보완)"
+conversion_status: "complete"
 unresolved_items:
-  - "15장 Lecture Note가 리포지토리에 없음 → ch15 노트는 요약자료 2 slides + 학생 필기 2종(2차 자료)으로 작성"
+  - "15장은 한글 Lecture Note가 없어 영문 Lecture Note를 번역해 반영"
   - "각 파일의 세부 미해결 항목은 그 파일의 front matter `unresolved_items`와 'Conversion Log' 참조"
 ---
 
@@ -34,7 +35,7 @@ unresolved_items:
 |---|---|
 | `{#chNN-xx}` | 장별 노트 섹션 ID (예: `ch14-05-1` = 14장 5.1절). 파일 안에서 고유 |
 | `{#ex…-qNN}` | 기출 문항 ID (`ex25s`, `ex21f`, `ex20f`, `ex19s`, `exfd`) |
-| `LN p.N` | Lecture Note(KR) PDF N쪽 |
+| `LN p.N` | Lecture Note PDF N쪽 (KR판. 15장만 영문판 `Lecture Note-Eng/Ch 15 Monopoly.pdf`) |
 | `SUM s.N` | 요약자료 PPTX N번 슬라이드 |
 | `NA p.N` | 학생 필기 A `경제개필기노트_261203_155015 (3).pdf` N쪽 (2차 자료) |
 | `NB p.N` | 학생 필기 B `경제학개론_필기_서진.pdf` N쪽 (2차 자료) |
@@ -51,7 +52,7 @@ unresolved_items:
 |---|---|---|---|---|
 | [ch13_생산의_비용.md](ch13_생산의_비용.md) | 13 생산의 비용 | LN `제13장 생산의 비용.pdf` + `summary/맨큐의 경제학 13장.pptx` | LN 45p + SUM 3 | complete |
 | [ch14_경쟁시장에서의_기업행동.md](ch14_경쟁시장에서의_기업행동.md) | 14 경쟁시장에서의 기업행동 | LN `제14장 경쟁시장에서의 기업행동.pdf` + `summary/맨큐의 경제학 14장.pptx` | LN 35p + SUM 3 | complete |
-| [ch15_독점.md](ch15_독점.md) | 15 독점 | `summary/맨큐의 경제학 15장.pptx` + 학생 필기 A p.17–18, B p.11–18 | SUM 2 + 필기 10p | **partial** (LN 없음, 필기로 보완) |
+| [ch15_독점.md](ch15_독점.md) | 15 독점 | LN(영문) `Ch 15 Monopoly.pdf` + `summary/맨큐의 경제학 15장.pptx` + 학생 필기 A p.17–18, B p.11–18 | LN 40p + SUM 2 + 필기 10p | complete (LN은 영문판 번역) |
 | [ch21_소비자선택이론.md](ch21_소비자선택이론.md) | 21 소비자선택이론 | LN `제21장 소비자선택이론.pdf` + `summary/맨큐의 경제학 21장.pptx` | LN 47p + SUM 3 | complete |
 | [ch23_국민소득의_측정.md](ch23_국민소득의_측정.md) | 23 국민소득의 측정 | LN `제23장 국민소득의 측정.pdf` + `summary/23장 국민소득의 측정 (1).pptx` | LN 42p + SUM 3 | complete |
 | [ch24_생계비의_측정.md](ch24_생계비의_측정.md) | 24 생계비의 측정 | LN `제24장 생계비의 측정.pdf` + `summary/24장 생계비의 측정.pptx` | LN 30p + SUM 2 | complete |
@@ -87,8 +88,9 @@ unresolved_items:
 | 장기 시장공급곡선 | `ch14-11`–`ch14-11-3` | #6 |
 | 경쟁시장의 효율성 P = MC | `ch14-12` | #3 |
 | 독점 정의, 진입장벽, 자연독점 | `ch15-01`, `ch15-02`, `ch15-02-1` | #18 |
-| 독점 MR, 이익극대화, 공급곡선 없음 | `ch15-03`, `ch15-04` | #16 |
-| 독점 자중손실 | `ch15-05`, `ch15-06` | #17, #19 |
+| 독점 MR, 이익극대화, 공급곡선 없음 | `ch15-03`, `ch15-03-3`, `ch15-04` | #16 |
+| 독점 자중손실, 효율적 산출량 | `ch15-05`–`ch15-05-2`, `ch15-06` | #17, #19 |
+| 경쟁 vs. 독점 요약표 (LN Table 2) | `ch15-09-1` | — |
 | 가격차별, 완전가격차별 | `ch15-07`–`ch15-07-3` | #19, #21 |
 | 반독점, 가격규제 (MC/AC pricing) | `ch15-08`–`ch15-08-5`, `ch15-08-1-1` | #20, #22 |
 | 독점 MR 도출 (MR = a − 2bQ), 경쟁 vs. 독점 비교 | `ch15-03-1`, `ch15-03-2`, `ch15-04-1` | #16 |
@@ -123,7 +125,7 @@ unresolved_items:
 
 | 파일 | 항목 |
 |---|---|
-| ch15 | Lecture Note 없음. 그래프는 학생 필기 손그림 기준(축 눈금·수치 없음). AT&T 연도·숫자 판독 [UNCERTAIN] |
+| ch15 | 한글 LN 없음(영문판 번역). LN Table 1 MR 열 행 어긋남, Table 2 "MR - P" 오기 [UNCERTAIN]. AT&T 연도·숫자 판독 [UNCERTAIN] |
 | 필기 보충 (ch13–25) | 학생 필기는 2차 자료. 원본과 다르면 원본을 따름. 판독 불확실 부분은 [UNCERTAIN] |
 | ch21 | SUM s.2 "대체효과와 가격효과가 동시에 발생" — '소득효과'의 오기로 보임 [UNCERTAIN] |
 | ch23 | LN p.39–41 산점도 수치는 눈금 판독 근사치 [UNCERTAIN] |

@@ -1,9 +1,14 @@
-import { QUESTIONS, CHAPTERS } from './data.js';
+import { QUESTIONS as SET1, CHAPTERS } from './data.js';
+import { QUESTIONS2 as SET2 } from './data2.js';
+
+const QUESTIONS = [...SET1.map((q) => ({ ...q, s: 1 })), ...SET2.map((q) => ({ ...q, s: 2 }))];
 
 const SDK_URL = './vendor/anthropic-sdk.mjs'; // @anthropic-ai/sdk 1.10.0 (esbuild 번들)
 const MODEL = 'claude-sonnet-5-5';
 const KIND = { c: '개념', n: '계산·자료', e: '논술' };
 const LEVEL = { 1: '쉬움', 2: '보통', 3: '어려움' };
+const SETS = { 1: '세트 1', 2: '세트 2' };
+const VIEW = { new: '안 푼 문제', wrong: '오답' };
 const TYPE = { term: '단답', ox: 'O/X', mc: '선택', num: '계산', essay: '논술' };
 
 // ───────── storage ─────────
@@ -14,8 +19,9 @@ const store = {
 };
 
 const state = {
-  filter: store.get('quiz.filter', { c: 'all', k: 'all', l: 'all' }),
+  filter: { c: 'all', k: 'all', l: 'all', s: 'all', v: 'all', ...store.get('quiz.filter', {}) },
   progress: store.get('quiz.progress', {}),
+  miss: store.get('quiz.miss', {}),
   idx: 0,
   list: [],
   chats: {},
@@ -71,9 +77,19 @@ function md(text) {
 }
 
 // ───────── filtering ─────────
+// 오답: 객관식은 틀린 것, 논술은 AI 채점 6점 미만
+function isWrong(q) {
+  const p = state.progress[q.id];
+  if (!p) return false;
+  if (q.t === 'essay') return !!p.grade && p.grade.score < 6;
+  return p.ok === false;
+}
+
 function applyFilter() {
   const f = state.filter;
   state.list = QUESTIONS.filter((q) =>
+    (f.s === 'all' || String(q.s) === f.s) &&
+    (f.v === 'all' || (f.v === 'new' ? !state.progress[q.id] : isWrong(q))) &&
     (f.c === 'all' || String(q.c) === f.c) &&
     (f.k === 'all' || q.k === f.k) &&
     (f.l === 'all' || String(q.l) === f.l));
@@ -83,6 +99,8 @@ function applyFilter() {
 
 function renderFilters() {
   const groups = [
+    ['s', '세트', [['all', '전체'], ...Object.entries(SETS)]],
+    ['v', '보기', [['all', '전체'], ...Object.entries(VIEW)]],
     ['c', '장', [['all', '전체'], ...Object.keys(CHAPTERS).map((c) => [c, `${c}장`])]],
     ['k', '유형', [['all', '전체'], ...Object.entries(KIND)]],
     ['l', '난이도', [['all', '전체'], ...Object.entries(LEVEL)]],
@@ -123,7 +141,7 @@ function renderGrid() {
     const p = state.progress[q.id];
     let cls = 'cell';
     if (i === state.idx) cls += ' cur';
-    if (p) cls += p.ok === true ? ' ok' : p.ok === false ? ' ng' : ' done';
+    if (p) cls += isWrong(q) ? ' ng' : p.ok === true || (p.grade && p.grade.score >= 6) ? ' ok' : ' done';
     return h('button', { class: cls, 'aria-label': `${i + 1}번`, onclick: () => { state.idx = i; renderAll(); } }, String(i + 1));
   }));
 }
@@ -140,6 +158,8 @@ function renderQuestion() {
     h('span', { class: 'chip' }, KIND[q.k]),
     h('span', { class: 'chip' }, TYPE[q.t]),
     h('span', { class: `chip lv${q.l}` }, LEVEL[q.l]),
+    q.s === 2 ? h('span', { class: 'chip' }, '세트 2') : null,
+    state.miss[q.id] ? h('span', { class: 'chip miss' }, `오답 ${state.miss[q.id]}회`) : null,
     h('span', { class: 'qno' }, `${state.idx + 1} / ${state.list.length}`));
 
   const body = h('div', { class: 'qtext', html: q.q });
@@ -233,9 +253,23 @@ function submit(q, form, oxValue) {
   const p = { ans, ok: check(q, ans) };
   state.progress[q.id] = p;
   store.set('quiz.progress', state.progress);
+  if (p.ok === false) addMiss(q);
   renderAll();
   if (q.t === 'essay' && getKey()) grade(q);
   $('#after')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function addMiss(q) {
+  state.miss[q.id] = (state.miss[q.id] || 0) + 1;
+  store.set('quiz.miss', state.miss);
+}
+
+function retry(q) {
+  delete state.progress[q.id];
+  delete state.chats[q.id];
+  store.set('quiz.progress', state.progress);
+  renderAll();
+  $('#question').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function answerText(q) {
@@ -272,6 +306,7 @@ function renderAfter(q, p) {
       h('h3', {}, '채점 기준'), h('ul', { class: 'rubric' }, q.r.map((r) => h('li', {}, r)))));
   }
   parts.push(chatCard(q, p));
+  parts.push(h('div', { class: 'actions' }, h('button', { class: 'btn ghost sm', onclick: () => retry(q) }, '다시 풀기')));
   after.replaceChildren(...parts);
   math(after);
 }
@@ -338,6 +373,7 @@ async function grade(q) {
     g.max = 10;
     g.score = Math.max(0, Math.min(10, g.score));
     p.grade = g;
+    if (g.score < 6) addMiss(q);
   } catch (err) {
     p.gradeError = errMsg(err);
   } finally {
@@ -511,6 +547,9 @@ function renderAll() {
 }
 
 function init() {
+  // 이전 기록의 오답을 오답 횟수에 반영 (최초 1회)
+  for (const q of QUESTIONS) if (isWrong(q) && !state.miss[q.id]) state.miss[q.id] = 1;
+  store.set('quiz.miss', state.miss);
   applyFilter();
   initSettings();
   $('#prev').addEventListener('click', () => go(-1));

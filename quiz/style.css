@@ -207,3 +207,5 @@ dialog .small { margin: 8px 0 0; }
   .seg { max-width: 100%; }
   .nav #shuffle { margin-left: 0; }
 }
+.chip.miss { background: var(--ng-bg); color: var(--ng); }
+#after > .actions { margin-top: 16px; }

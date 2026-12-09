@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>경제학개론 최종정리</title>
+<style>
+@font-face { font-family: "NKR"; font-weight: 400; src: url(fonts/noto-sans-kr-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-024F, U+2000-206F, U+2190-22FF; }
+@font-face { font-family: "NKR"; font-weight: 700; src: url(fonts/noto-sans-kr-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-024F, U+2000-206F, U+2190-22FF; }
+@font-face { font-family: "NKR"; font-weight: 400; src: url(fonts/noto-sans-kr-korean-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "NKR"; font-weight: 700; src: url(fonts/noto-sans-kr-korean-700-normal.woff2) format("woff2"); }
+@page { size: A4; margin: 12mm 12mm 13mm; }
+:root { --ink: #1d1d1f; --muted: #6e6e73; --hair: #d2d2d7; --soft: #f5f5f7; --blue: #0066cc; --red: #c9302c; --green: #1d8a3a; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "NKR", sans-serif; font-size: 8.9pt; line-height: 1.45; color: var(--ink); word-break: keep-all; }
+h1 { font-size: 20pt; margin: 0 0 2mm; letter-spacing: -0.5px; }
+h2 { font-size: 13pt; margin: 0 0 2.5mm; padding-bottom: 1.5mm; border-bottom: 2px solid var(--ink); letter-spacing: -0.3px; break-after: avoid; }
+h2 .tag { font-size: 8.5pt; font-weight: 400; color: var(--muted); margin-left: 2mm; }
+h3 { font-size: 10pt; margin: 3mm 0 1.2mm; color: var(--blue); break-after: avoid; }
+p { margin: 0 0 1.5mm; }
+ul { margin: 0 0 1.5mm; padding-left: 4.5mm; }
+li { margin: 0.3mm 0; }
+table { width: 100%; border-collapse: collapse; margin: 1mm 0 2mm; break-inside: avoid; }
+th, td { border: 0.5pt solid var(--hair); padding: 1mm 1.6mm; text-align: left; vertical-align: top; }
+th { background: var(--soft); font-weight: 700; }
+td.c, th.c { text-align: center; }
+b { font-weight: 700; }
+.chap { break-before: page; }
+.cols { column-count: 2; column-gap: 6mm; }
+.cols > * { break-inside: avoid; }
+.box { border: 0.8pt solid var(--hair); border-radius: 2mm; padding: 2mm 2.6mm; margin: 0 0 2mm; break-inside: avoid; }
+.box.key { border-color: var(--blue); background: #f2f7fd; }
+.box.trap { border-color: #f1c6c4; background: #fdf6f5; }
+.box.type { border-color: #bfe3c8; background: #f3faf5; }
+.box h4 { margin: 0 0 1mm; font-size: 9.2pt; }
+.box.trap h4 { color: var(--red); }
+.box.type h4 { color: var(--green); }
+.box.key h4 { color: var(--blue); }
+.f { font-family: "NKR", sans-serif; background: var(--soft); border-radius: 1mm; padding: 0 1mm; white-space: nowrap; }
+.x { color: var(--red); font-weight: 700; }
+.o { color: var(--green); font-weight: 700; }
+.ai { color: var(--muted); font-size: 7.6pt; }
+.src { color: var(--muted); font-size: 7.6pt; }
+.star { color: #d97706; }
+.legend { font-size: 8pt; color: var(--muted); border-top: 0.5pt solid var(--hair); padding-top: 1.5mm; margin-top: 2mm; }
+svg text { font-family: "NKR", sans-serif; }
+.fig { display: flex; gap: 4mm; justify-content: center; margin: 1mm 0 2mm; break-inside: avoid; }
+.fig figure { margin: 0; text-align: center; font-size: 7.6pt; color: var(--muted); }
+.sol td:first-child { width: 28%; }
+</style>
+</head>
+<body>
+
+<!-- ───────────── 1쪽: 개요 ───────────── -->
+<h1>경제학개론 기말 최종정리</h1>
+<p class="src">범위 13·14·15·21·23·24·25장 · 출처: Lecture Note, 요약자료, 필기노트 2종, 기말 기출 5종(2019S·2020F·2021F·final.docx·2025S)</p>
+
+<h2>출제 경향</h2>
+<table>
+<tr><th>장</th><th class="c">2025S</th><th class="c">2021F</th><th class="c">final</th><th class="c">2020F</th><th class="c">2019S</th><th class="c">합계</th><th>비중 판단</th></tr>
+<tr><td>13 생산의 비용</td><td class="c">1</td><td class="c">3</td><td class="c">3</td><td class="c">3</td><td class="c">0</td><td class="c">10</td><td>계산 도구로 14장과 함께</td></tr>
+<tr><td><b>14 경쟁시장</b></td><td class="c">6</td><td class="c">8</td><td class="c">6</td><td class="c">5</td><td class="c">3</td><td class="c"><b>28</b></td><td>매 시험 출제 · 단골 반복</td></tr>
+<tr><td><b>15 독점</b></td><td class="c"><b>12</b></td><td class="c">5</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">17</td><td>최근 비중 최대 · 계산 대문항</td></tr>
+<tr><td>14–15 합병 계산</td><td class="c">5</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">5</td><td>2025S 신유형</td></tr>
+<tr><td><b>21 소비자선택</b></td><td class="c">8</td><td class="c">6</td><td class="c">8</td><td class="c">7</td><td class="c">3</td><td class="c"><b>32</b></td><td>매 시험 출제 · 최다</td></tr>
+<tr><td>23 GDP</td><td class="c">3</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">3</td><td class="c">6</td><td rowspan="3">거시는 2019S·2025S만 · 사례형 객관식</td></tr>
+<tr><td>24 CPI</td><td class="c">3</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">3</td><td class="c">6</td></tr>
+<tr><td>25 성장</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">5</td><td class="c">5</td></tr>
+</table>
+
+<div class="cols">
+<div class="box key">
+<h4>시험 형식 (2025S 기준)</h4>
+<ul>
+<li>1–25번: 객관식 · 참/거짓 · 단답</li>
+<li>26–40번: 간단한 서술형 · 계산형 (대문항 1개에 소문항 5개씩)</li>
+<li><b>2025S는 2021F 문항을 거의 그대로 재사용</b> → 2021F 정답을 그대로 외워 둘 것</li>
+</ul>
+</div>
+<div class="box type">
+<h4>반드시 나올 유형 Top 8</h4>
+<ul>
+<li>AVC &lt; P(MC) &lt; ATC → 단기 생산, 장기 이탈</li>
+<li>셧다운 틀린 서술: "P &lt; ATC이면 셧다운"</li>
+<li>효율적 자원배분 조건 = <b>P = MC</b></li>
+<li>독점 제약회사 Q<sup>D</sup> = −2P + 100, MC = 20 계산 5문항</li>
+<li>자연독점 가격규제 (MC 가격책정 / AC 가격책정) 서술</li>
+<li>무차별곡선이 원점에 볼록한 이유 = MRS 체감</li>
+<li>기펜재 틀린 서술: "대체효과 &gt; 소득효과"</li>
+<li>가격 상승 시 예산선 "바깥쪽 회전" = 틀림</li>
+</ul>
+</div>
+</div>
+
+<h2>단골 함정 한눈에 <span class="tag">빨간색 = 기출에서 '틀린 서술'로 나온 문장</span></h2>
+<table>
+<tr><th style="width:52%">문장</th><th class="c" style="width:7%">정답</th><th>근거</th></tr>
+<tr><td>시장가격이 ATC 이하로 떨어지면 셧다운한다</td><td class="c x">X</td><td>셧다운은 P &lt; AVC. P &lt; ATC는 장기 퇴장 조건</td></tr>
+<tr><td>완전경쟁기업은 장단기를 막론하고 경제적 이익을 누리지 못한다</td><td class="c x">X</td><td>단기에는 이익 가능. 장기에만 0</td></tr>
+<tr><td>비용구조가 서로 달라도 장기 시장공급곡선은 수평이다</td><td class="c x">X</td><td>비용이 다르면 우상향</td></tr>
+<tr><td>MC를 계산하려면 고정비용 정보가 필요하다</td><td class="c x">X</td><td>FC는 Q와 무관 → ΔTC = ΔVC</td></tr>
+<tr><td>노동의 MP가 불변이면 ATC는 수평이다</td><td class="c x">X</td><td>AFC가 계속 하락 → ATC 하락</td></tr>
+<tr><td>독점기업의 MC 곡선이 공급곡선이다</td><td class="c x">X</td><td>독점은 가격설정자 → 공급곡선 없음</td></tr>
+<tr><td>독점이윤을 소비자에게 돌려주면 후생손실이 사라진다</td><td class="c x">X</td><td>손실 = 과소생산의 DWL. 이윤은 잉여 이전일 뿐</td></tr>
+<tr><td>자연독점은 변동비용이 크고 고정비용이 작다</td><td class="c x">X</td><td>고정비용 크고 MC 작음 → ATC 계속 하락</td></tr>
+<tr><td>독점에 MC 가격책정을 적용하면 경제적 비효율을 제거할 수 있다</td><td class="c o">O</td><td>2021F Q22 정답 '참'. 단, 자연독점이면 손실 → 보조금</td></tr>
+<tr><td>무차별곡선이 원점에 볼록한 것은 MRS가 체감하기 때문</td><td class="c o">O</td><td>2021F Q3, 2020F Q4</td></tr>
+<tr><td>기펜재는 대체효과가 소득효과를 압도하는 경우</td><td class="c x">X</td><td>기펜재 = 열등재 + <b>소득효과 &gt; 대체효과</b></td></tr>
+<tr><td>임금 상승 시 노동공급 감소 = 대체효과 &gt; 소득효과</td><td class="c x">X</td><td>노동공급 감소 = 소득효과 &gt; 대체효과</td></tr>
+<tr><td>가격이 오르면 예산선은 바깥쪽으로 회전한다</td><td class="c x">X</td><td>안쪽으로 회전</td></tr>
+<tr><td>최적점에서 MRS = Y축 재화의 상대가격</td><td class="c x">X</td><td>MRS = <b>X축</b> 재화의 상대가격 P<sub>X</sub>/P<sub>Y</sub></td></tr>
+<tr><td>가격효과 = 소득효과 + 대체효과</td><td class="c o">O</td><td>2020F Q26</td></tr>
+<tr><td>GDP는 자국 국민(citizens)이 생산한 것만 포함 / 주식은 투자에 포함</td><td class="c x">X</td><td>국경 기준 / 금융자산은 I 아님 (2019S Q24)</td></tr>
+<tr><td>작년 재고차를 올해 팔면 올해 GDP가 증가한다</td><td class="c x">X</td><td>C↑ I(재고)↓ → 불변 (2019S Q17)</td></tr>
+<tr><td>CPI는 생계비 상승을 과대평가한다 · 신제품 도입을 놓친다</td><td class="c o">O</td><td>2019S Q25</td></tr>
+<tr><td>인구 증가는 자본스톡에 아무 영향이 없다</td><td class="c x">X</td><td>1인당 자본 희석 (2019S Q26)</td></tr>
+</table>
+
+<!-- ───────────── 13장 ───────────── -->
+<section class="chap">
+<h2>13장 생산의 비용</h2>
+<div class="cols">
+<div class="box key">
+<h4>공식</h4>
+<ul>
+<li>이익 = TR − TC · <b>경제적 이익</b> = TR − (명시적 + 암묵적 비용) · <b>회계적 이익</b> = TR − 명시적 비용</li>
+<li>→ 회계적 이익 ≥ 경제적 이익 (차이 = 암묵적 비용)</li>
+<li>MPL = ΔQ/ΔL · <b>MC = ΔTC/ΔQ = ΔVC/ΔQ</b></li>
+<li>TC = FC + VC · ATC = TC/Q = AFC + AVC</li>
+<li>AFC = FC/Q (계속 하락) · AVC = VC/Q</li>
+</ul>
+</div>
+<div class="box key">
+<h4>곡선 관계</h4>
+<ul>
+<li>MPL 체감 → 생산함수 완만, <b>TC 곡선 가팔라짐</b>, MC 우상향</li>
+<li>MC &lt; ATC → ATC 하락 · MC &gt; ATC → ATC 상승</li>
+<li><b>MC는 AVC·ATC의 최저점을 지난다</b></li>
+<li>최저점 순서(왼→오): MC 최저 &lt; AVC 최저 &lt; ATC 최저</li>
+<li>ATC 최저 생산량 = <b>효율적 생산규모</b></li>
+<li>모양: AFC 계속 하락, AVC·ATC U자, MC 하락 후 상승</li>
+</ul>
+</div>
+<div class="box">
+<h4>용어</h4>
+<ul>
+<li><b>명시적 비용</b>: 화폐 지출 有 (재료비, 임금)</li>
+<li><b>암묵적 비용</b>: 화폐 지출 無 기회비용 (포기한 연봉, 자기자본 이자)</li>
+<li><b>고정비용</b>: Q와 무관 (임대료, 이자, 장비) · <b>변동비용</b>: Q에 따라 변함 (원재료, 임금)</li>
+<li><b>단기/장기</b>: 기간 길이가 아니라 <b>고정 투입요소 유무</b>로 구분. 장기엔 모두 가변 → FC 없음</li>
+</ul>
+</div>
+<div class="box">
+<h4>장기 비용 (LRATC)</h4>
+<ul>
+<li>각 Q에서 가장 낮은 SRATC를 이은 곡선 (최저점만 잇는 것 아님)</li>
+<li><b>규모의 경제</b>(LRATC↓): 노동자 <b>특화</b></li>
+<li><b>규모에 대한 수익불변</b>(LRATC 일정)</li>
+<li><b>규모의 불경제</b>(LRATC↑): 대규모 조직의 <b>조정 문제</b></li>
+</ul>
+</div>
+<div class="box type">
+<h4>나올 유형</h4>
+<ul>
+<li><b>경제적 vs 회계적 이익 계산</b> (붕어빵: 매출 6, 재료 1, 기회비용 4 → 회계 5, 경제 1) <span class="src">2021F Q8, 2020F Q9</span></li>
+<li>MC 곡선 틀린 서술 (FC 필요?) <span class="src">2020F Q19</span></li>
+<li>노동만 변동요소 비용곡선 틀린 서술 <span class="src">2021F Q30</span></li>
+<li>규모의 경제 용어 <span class="src">2020F Q6</span></li>
+<li>표에서 MC·ATC·AVC 계산, 효율적 규모 찾기</li>
+<li>서술: U자 ATC 이유, MC가 ATC 최저점을 지나는 이유</li>
+</ul>
+</div>
+<div class="box">
+<h4>계산 팁</h4>
+<ul>
+<li>표에서 FC = <b>Q = 0일 때 TC</b></li>
+<li>TC = a + bQ + cQ² → MC = b + 2cQ, ATC = a/Q + b + cQ</li>
+<li>효율적 규모: MC = ATC → cQ = a/Q → <b>Q = √(a/c)</b></li>
+<li>예: TC = 100 + 10Q + Q² → Q = 10, ATC = 30</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ───────────── 14장 ───────────── -->
+<section class="chap">
+<h2>14장 경쟁시장에서의 기업 <span class="tag">출제 2위 · 매 시험</span></h2>
+<div class="cols">
+<div class="box key">
+<h4>핵심 공식</h4>
+<ul>
+<li>경쟁기업: <b>P = AR = MR</b> (가격수용자)</li>
+<li>이익극대화: <b>MR = MC</b> → 경쟁기업은 <b>P = MC</b></li>
+<li>MR &gt; MC → Q 늘림 · MR &lt; MC → Q 줄임</li>
+<li>이익 = (P − ATC) × Q</li>
+</ul>
+</div>
+<div class="box key">
+<h4>셧다운 vs 퇴장 ★</h4>
+<table>
+<tr><th></th><th>셧다운 (단기)</th><th>퇴장 (장기)</th></tr>
+<tr><td>조건</td><td><b>TR &lt; VC ⇔ P &lt; AVC</b></td><td><b>TR &lt; TC ⇔ P &lt; ATC</b></td></tr>
+<tr><td>FC</td><td>매몰비용 → 무시, 계속 지불</td><td>회피 가능</td></tr>
+<tr><td>공급곡선</td><td>AVC 위의 MC</td><td>ATC 위의 MC</td></tr>
+</table>
+<p><b>AVC &lt; P &lt; ATC</b> → 손실이지만 단기 생산, 장기 퇴장</p>
+</div>
+<div class="box">
+<h4>완전경쟁 조건</h4>
+<ul>
+<li>다수의 구매자·판매자 · 동질적 상품 · 자유로운 진입·퇴출</li>
+<li><b>매몰비용</b>: 이미 지출해 회수 불가 → 의사결정에서 무시</li>
+</ul>
+</div>
+<div class="box">
+<h4>장기균형</h4>
+<ul>
+<li>진입·퇴출로 <b>경제적 이익 = 0</b> (회계적 이익은 +)</li>
+<li><b>P = MC = min ATC</b> → 효율적 생산규모에서 생산</li>
+<li>비용 동일 → 장기 시장공급곡선 <b>수평</b> (P = min ATC)</li>
+<li>우상향하는 경우: 요소가격 상승, <b>기업 간 비용 차이</b></li>
+<li>장기 공급곡선이 단기보다 <b>탄력적</b></li>
+<li>수요 증가 → 단기 P↑·이익 → 진입 → P 원래로, 기업 수↑</li>
+</ul>
+</div>
+<div class="box">
+<h4>효율성</h4>
+<ul>
+<li>효율적 자원배분 조건 <b>P = MC</b>: 가격(구매자 한계가치) = 한계비용 → 총잉여 극대화</li>
+</ul>
+</div>
+<div class="box type">
+<h4>나올 유형 (2021F 그대로 재출제 가능성 높음)</h4>
+<ul>
+<li><b>AVC &lt; MC &lt; ATC 기업</b>: 단기 생산 지속, 장기 이탈 <span class="src">2021F Q2 · 2025S Q3</span></li>
+<li><b>셧다운 틀린 서술</b>: "P가 ATC 이하일 때" <span class="src">2021F Q17 · 2025S Q6</span></li>
+<li><b>효율적 배분 = P = MC</b> <span class="src">2021F Q15 · 2025S Q5</span></li>
+<li><b>완전경쟁 틀린 서술</b>: "장단기 모두 이익 없음" <span class="src">2021F Q7 · 2025S Q4</span></li>
+<li><b>MC = 4 + aQ, P = 16</b>: FC↑ → Q 불변, a↓ → Q↑ <span class="src">2021F Q24 · 2025S Q7</span></li>
+<li><b>TR = 5Q, TC = 10 + 3Q + 0.05Q²</b>: Q = 20, 최대이익 <b>10</b> ("15"는 틀림) <span class="src">2021F Q25 · 2025S Q8</span></li>
+<li><b>MC 50, AVC 45, ATC 55, P 50</b>: 손실 O, VC 충당 O → "ㄱ, ㄷ" <span class="src">2021F Q26 · 2025S Q9</span></li>
+<li>장기 시장공급곡선 틀린 서술 <span class="src">2021F Q18</span></li>
+<li>서술: <b>이익 0인데 왜 영업하나</b> → 경제적 이익 0 = 기회비용까지 보상, 회계적 이익 + <span class="src">2019S Q31</span></li>
+</ul>
+</div>
+<div class="box">
+<h4>장기 기업 수 계산 틀</h4>
+<ol style="margin:0;padding-left:4.5mm">
+<li>min ATC와 그때의 q* 구하기 (MC = ATC)</li>
+<li>장기 P = min ATC</li>
+<li>시장 수요량 Q<sup>D</sup>(P) 계산</li>
+<li>기업 수 = Q<sup>D</sup> / q*</li>
+</ol>
+<p class="src">예: TC = 16 + q², Q<sup>D</sup> = 200 − 10P → q* = 4, P = 8, Q = 120, 30개</p>
+</div>
+</div>
+</section>
+
+<!-- ───────────── 15장 ───────────── -->
+<section class="chap">
+<h2>15장 독점 <span class="tag">2025S 최대 비중 · 계산 대문항</span></h2>
+<div class="fig">
+<figure>
+<svg width="220" height="150" viewBox="0 0 220 150">
+  <line x1="25" y1="10" x2="25" y2="130" stroke="#1d1d1f" stroke-width="1.2"/>
+  <line x1="25" y1="130" x2="210" y2="130" stroke="#1d1d1f" stroke-width="1.2"/>
+  <line x1="25" y1="20" x2="200" y2="110" stroke="#0066cc" stroke-width="1.6"/>
+  <text x="200" y="104" font-size="8" fill="#0066cc">D</text>
+  <line x1="25" y1="20" x2="120" y2="130" stroke="#c9302c" stroke-width="1.4"/>
+  <text x="116" y="124" font-size="8" fill="#c9302c">MR</text>
+  <line x1="25" y1="95" x2="205" y2="95" stroke="#1d1d1f" stroke-width="1.2"/>
+  <text x="185" y="91" font-size="8">MC=ATC</text>
+  <polygon points="90,95 90,53.4 170.8,95" fill="#f4a3a0" opacity=".7"/>
+  <rect x="25" y="53.4" width="65" height="41.6" fill="#a9c8ec" opacity=".6"/>
+  <line x1="90" y1="53.4" x2="90" y2="130" stroke="#6e6e73" stroke-dasharray="2,2"/>
+  <line x1="25" y1="53.4" x2="90" y2="53.4" stroke="#6e6e73" stroke-dasharray="2,2"/>
+  <text x="5" y="56" font-size="8">P<tspan font-size="6">M</tspan></text>
+  <text x="86" y="140" font-size="8">Q<tspan font-size="6">M</tspan></text>
+  <text x="166" y="140" font-size="8">Q<tspan font-size="6">eff</tspan></text>
+  <line x1="171" y1="95" x2="171" y2="130" stroke="#6e6e73" stroke-dasharray="2,2"/>
+  <text x="44" y="78" font-size="7.5">이윤</text>
+  <text x="108" y="86" font-size="7.5">DWL</text>
+</svg>
+<figcaption>MR = MC에서 Q, D에서 P. 이윤(파랑), 자중손실(빨강)</figcaption>
+</figure>
+<figure>
+<svg width="220" height="150" viewBox="0 0 220 150">
+  <line x1="25" y1="10" x2="25" y2="130" stroke="#1d1d1f" stroke-width="1.2"/>
+  <line x1="25" y1="130" x2="210" y2="130" stroke="#1d1d1f" stroke-width="1.2"/>
+  <line x1="25" y1="20" x2="205" y2="120" stroke="#0066cc" stroke-width="1.6"/>
+  <text x="200" y="127" font-size="8" fill="#0066cc">D</text>
+  <path d="M 35 25 Q 70 75 205 95" fill="none" stroke="#1d1d1f" stroke-width="1.4"/>
+  <text x="182" y="88" font-size="8">ATC</text>
+  <line x1="25" y1="108" x2="205" y2="108" stroke="#c9302c" stroke-width="1.4"/>
+  <text x="192" y="104" font-size="8" fill="#c9302c">MC</text>
+  <line x1="183" y1="108" x2="183" y2="130" stroke="#6e6e73" stroke-dasharray="2,2"/>
+  <rect x="25" y="92" width="158" height="16" fill="#f4a3a0" opacity=".55"/>
+  <text x="80" y="103" font-size="7.5">손실 = (ATC − P) × Q</text>
+  <text x="8" y="111" font-size="7">P=MC</text>
+</svg>
+<figcaption>자연독점: ATC 계속 하락, MC &lt; ATC → P = MC면 손실</figcaption>
+</figure>
+</div>
+<div class="cols">
+<div class="box key">
+<h4>독점 원리</h4>
+<ul>
+<li>독점 = 가까운 대체재 없는 유일한 판매자 · <b>가격설정자</b></li>
+<li>진입장벽 3가지: ① <b>핵심 자원</b> 독점(드비어스) ② <b>정부</b>의 배타적 권리(특허·저작권) ③ <b>생산과정</b>(자연독점)</li>
+<li><b>MR &lt; P</b>: 더 팔려면 모든 단위의 가격을 내려야 함</li>
+<li>가격 인하 시 <b>산출량 효과</b>(Q↑ → TR↑) vs <b>가격 효과</b>(P↓ → TR↓). 가격 효과가 크면 MR &lt; 0</li>
+<li>선형 수요 P = a − bQ → <b>MR = a − 2bQ</b> (기울기 2배)</li>
+<li>이익극대화: <b>MR = MC</b>로 Q, <b>수요곡선</b>에서 P → <b>P &gt; MR = MC</b></li>
+<li><b>공급곡선 없음</b></li>
+<li>이윤 = (P − ATC) × Q</li>
+</ul>
+</div>
+<div class="box key">
+<h4>후생</h4>
+<ul>
+<li>효율적 Q: D = MC 교점. 독점 Q는 그보다 작음 → <b>과소생산</b></li>
+<li><b>자중손실</b> = D, MC, 독점 Q 사이 삼각형</li>
+<li>독점 <b>이윤 자체는 사회적 비용 아님</b> (CS → PS 이전)</li>
+</ul>
+</div>
+<div class="box key">
+<h4>가격차별</h4>
+<ul>
+<li>같은 재화를 고객별로 다른 가격에 판매. 조건: 시장지배력, 고객 구분 가능, <b>재판매 불가</b></li>
+<li><b>완전가격차별</b>(1급): 각자 WTP만큼 → <b>CS = 0, DWL = 0, 이윤 = 총잉여</b></li>
+<li>2급: 구매량별(양적 할인, 요금제) · 3급: 집단별(학생·노인 할인) <span class="ai">필기 내용</span></li>
+<li>사례: 영화 조조할인, 항공권, 할인쿠폰, 학자금 보조, 대량구매 할인</li>
+<li>불완전 가격차별의 후생 효과는 경우에 따라 다름</li>
+</ul>
+</div>
+<div class="box key">
+<h4>정부 정책 4가지</h4>
+<table>
+<tr><th>정책</th><th>내용 · 한계</th></tr>
+<tr><td>반독점법</td><td>셔먼법 1890, 클레이튼법 1914: 합병 저지, 분할, 담합 금지</td></tr>
+<tr><td>규제</td><td><b>MC 가격책정</b>: 효율적 Q, 그러나 자연독점은 <b>P &lt; ATC → 손실·보조금</b>, <b>비용 절감 유인 없음</b><br><b>AC 가격책정</b>: 손실 없음, 그러나 P &gt; MC → <b>DWL 남음</b></td></tr>
+<tr><td>공공소유</td><td>비용 절감 유인 약함 → 비효율</td></tr>
+<tr><td>방치</td><td>정부 실패 비용 &gt; 독점 비효율일 수 있음</td></tr>
+</table>
+<p>가격 크기: P<sub>독점</sub> &gt; P<sub>AC</sub> &gt; P<sub>MC</sub> · 수량: Q<sub>독점</sub> &lt; Q<sub>AC</sub> &lt; Q<sub>MC</sub></p>
+</div>
+<div class="box">
+<h4>경쟁 vs 독점 (LN Table 2)</h4>
+<table>
+<tr><th></th><th>경쟁</th><th>독점</th></tr>
+<tr><td>공통</td><td colspan="2">이익극대화 목표 · MR = MC 규칙 · 단기 경제적 이익 가능</td></tr>
+<tr><td>기업 수</td><td>다수</td><td>하나</td></tr>
+<tr><td>MR</td><td>MR = P</td><td>MR &lt; P</td></tr>
+<tr><td>P와 MC</td><td>P = MC</td><td>P &gt; MC</td></tr>
+<tr><td>후생극대화</td><td>예</td><td>아니오</td></tr>
+<tr><td>장기 진입 / 이익</td><td>가능 / 0</td><td>불가 / 가능</td></tr>
+<tr><td>가격차별</td><td>불가</td><td>가능</td></tr>
+</table>
+</div>
+<div class="box type">
+<h4>나올 유형</h4>
+<ul>
+<li>독점 틀린 서술: "MC가 공급곡선" <span class="src">2021F Q20 · 2025S Q10</span></li>
+<li>이윤 돌려주면 후생손실 없음? → 거짓 <span class="src">2021F Q31 · 2025S Q11</span></li>
+<li>자연독점 틀린 서술: "VC 크고 FC 작다" <span class="src">2021F Q27 · 2025S Q12</span></li>
+<li><b>가격차별 사례 아닌 것</b> <span class="src">2025S Q25</span></li>
+<li><b>독점 제약회사 계산 5문항</b> <span class="src">2025S Q31–35</span> → 다음 쪽</li>
+<li><b>합병 → 독점 잉여 계산</b> <span class="src">2025S Q36–40</span> → 다음 쪽</li>
+<li><b>서술: 정부 가격규제 2가지 방식</b> <span class="src">2025S Q26–28</span> → 다음 쪽</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ───────────── 15장 계산·서술 ───────────── -->
+<section class="chap">
+<h2>15장 기출 대문항 풀이 <span class="tag">2025S 원본에 정답 없음 · 아래는 AI 풀이 ◇</span></h2>
+
+<h3>① 독점 제약기업: Q<sup>D</sup> = −2P + 100, MC = ATC = 20 <span class="src">2025S Q31–35 · 2021F Q21</span></h3>
+<table class="sol">
+<tr><td>역수요 · MR</td><td>P = 50 − Q/2 → MR = 50 − Q</td></tr>
+<tr><td>독점 Q, P</td><td>MR = MC: 50 − Q = 20 → <b>Q = 30, P = 35</b></td></tr>
+<tr><td>Q31 이익</td><td>(35 − 20) × 30 = <b>450</b></td></tr>
+<tr><td>Q32 DWL</td><td>효율 Q: 50 − Q/2 = 20 → Q = 60. DWL = ½ × (35 − 20) × (60 − 30) = <b>225</b></td></tr>
+<tr><td>Q33 완전가격차별 이익</td><td>Q = 60까지 WTP로 판매 → ½ × (50 − 20) × 60 = <b>900</b></td></tr>
+<tr><td>Q34 그때 DWL</td><td><b>0</b> (효율적 수량 생산)</td></tr>
+<tr><td>Q35 특허 만료 후 DWL</td><td>경쟁 → P = MC = 20, Q = 60 → <b>0</b> (CS = 900)</td></tr>
+<tr><td>참고: 독점 시 CS</td><td>½ × (50 − 35) × 30 = 225</td></tr>
+</table>
+
+<h3>② 합병 → 독점: Q<sup>D</sup> = 10 − P, 합병 전 MC = 5 (경쟁), 합병 후 MC = 2 (독점) <span class="src">2025S Q36–40</span></h3>
+<table class="sol">
+<tr><td>합병 전 (경쟁)</td><td>P = MC = 5 → Q = 5</td></tr>
+<tr><td>Q36 합병 전 CS</td><td>½ × (10 − 5) × 5 = <b>12.5</b></td></tr>
+<tr><td>Q38 합병 전 PS</td><td>P = MC (MC 일정) → <b>0</b></td></tr>
+<tr><td>합병 후 (독점)</td><td>MR = 10 − 2Q = 2 → <b>Q = 4, P = 6</b></td></tr>
+<tr><td>Q37 합병 후 CS</td><td>½ × (10 − 6) × 4 = <b>8</b></td></tr>
+<tr><td>Q39 합병 후 PS</td><td>(6 − 2) × 4 = <b>16</b></td></tr>
+<tr><td>Q40 허가?</td><td>총잉여 12.5 → 24로 <b>증가</b>(비용 절감 효과 &gt; 독점 비효율) → 총잉여 기준이면 허가 가능. 단 CS는 12.5 → 8로 감소 → 소비자 보호 기준이면 불허. <b>판단 기준을 밝히고 둘 다 언급</b></td></tr>
+</table>
+
+<h3>③ 서술: 정부가 독점 가격을 직접 정하는 경우와 2가지 가격책정 방식 <span class="src">2025S Q26–28</span></h3>
+<div class="box">
+<p><b>Q26 언제?</b> 자연독점(고정비용이 커서 한 기업이 공급하는 것이 가장 싸고, 경쟁 도입이 어려운 전력·수도·철도 등)일 때.</p>
+<p><b>Q27 한계비용 가격책정 (P = MC)</b>: 효율적 수량을 생산해 DWL 제거. 그러나 자연독점은 MC &lt; ATC라 <b>손실 → 보조금(세금) 필요</b>, 규제받는 기업은 <b>비용을 줄일 유인이 없음</b>.</p>
+<p><b>Q28 평균비용 가격책정 (P = ATC)</b>: 경제적 이익 0으로 <b>손실 없음, 보조금 불필요</b>. 그러나 P &gt; MC라 <b>DWL 남음</b>(MC 가격책정보다 적게 생산).</p>
+</div>
+
+<h3>④ 계산 유형 변형 대비</h3>
+<div class="cols">
+<div class="box">
+<h4>독점 문제 공통 순서</h4>
+<ol style="margin:0;padding-left:4.5mm">
+<li>Q<sup>D</sup>를 P = … 꼴로 바꾸기</li>
+<li>MR = 절편 같고 기울기 2배</li>
+<li>MR = MC → Q<sub>M</sub>, 수요곡선에 넣어 P<sub>M</sub></li>
+<li>이윤 = (P − ATC) × Q</li>
+<li>CS = ½ × (절편 − P) × Q</li>
+<li>효율 Q: P = MC 교점 → DWL = ½ × (P<sub>M</sub> − MC) × (Q<sub>eff</sub> − Q<sub>M</sub>)</li>
+<li>완전가격차별 이윤 = 경쟁 시 CS 전체</li>
+</ol>
+</div>
+<div class="box">
+<h4>자연독점 3가지 가격 비교</h4>
+<p>예: P = 20 − Q, TC = 28 + 4Q (MC = 4)</p>
+<ul>
+<li>독점: MR = 20 − 2Q = 4 → Q 8, P 12</li>
+<li>AC 가격: 20 − Q = 28/Q + 4 → Q 14, P 6</li>
+<li>MC 가격: P 4, Q 16, 손실 = FC = 28</li>
+</ul>
+<p class="src">3급 가격차별: 시장별로 MR = MC → WTP 높은(덜 탄력적) 집단에 높은 가격</p>
+</div>
+</div>
+</section>
+
+<!-- ───────────── 21장 ───────────── -->
+<section class="chap">
+<h2>21장 소비자선택이론 <span class="tag">출제 1위 · 매 시험</span></h2>
+<div class="fig">
+<figure>
+<svg width="150" height="120" viewBox="0 0 150 120">
+  <line x1="20" y1="8" x2="20" y2="100" stroke="#1d1d1f" stroke-width="1.2"/><line x1="20" y1="100" x2="140" y2="100" stroke="#1d1d1f" stroke-width="1.2"/>
+  <line x1="20" y1="20" x2="120" y2="100" stroke="#6e6e73" stroke-width="1.2"/>
+  <path d="M 35 15 Q 52 70 132 82" fill="none" stroke="#0066cc" stroke-width="1.6"/>
+  <circle cx="62" cy="53.6" r="2.5" fill="#c9302c"/>
+  <text x="66" y="50" font-size="7.5" fill="#c9302c">최적: MRS = P<tspan font-size="5.5">X</tspan>/P<tspan font-size="5.5">Y</tspan></text>
+  <text x="130" y="110" font-size="8">X</text><text x="8" y="14" font-size="8">Y</text>
+</svg>
+<figcaption>예산선에 무차별곡선이 접함</figcaption>
+</figure>
+<figure>
+<svg width="150" height="120" viewBox="0 0 150 120">
+  <line x1="20" y1="8" x2="20" y2="100" stroke="#1d1d1f" stroke-width="1.2"/><line x1="20" y1="100" x2="140" y2="100" stroke="#1d1d1f" stroke-width="1.2"/>
+  <path d="M 25 85 Q 85 75 115 15" fill="none" stroke="#0066cc" stroke-width="1.6"/>
+  <path d="M 25 65 Q 70 58 92 12" fill="none" stroke="#0066cc" stroke-width="1.2" opacity=".6"/>
+  <line x1="80" y1="80" x2="58" y2="56" stroke="#1d8a3a" stroke-width="1.4" marker-end="url(#ar)"/>
+  <defs><marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#1d8a3a"/></marker></defs>
+  <text x="96" y="110" font-size="7.5">X = bads</text><text x="2" y="14" font-size="7.5">Y=goods</text>
+  <text x="34" y="50" font-size="7" fill="#1d8a3a">후생↑</text>
+</svg>
+<figcaption>X bads · Y goods: 우상향, 왼쪽 위로 갈수록 후생↑</figcaption>
+</figure>
+<figure>
+<svg width="150" height="120" viewBox="0 0 150 120">
+  <line x1="20" y1="8" x2="20" y2="100" stroke="#1d1d1f" stroke-width="1.2"/><line x1="20" y1="100" x2="140" y2="100" stroke="#1d1d1f" stroke-width="1.2"/>
+  <path d="M 50 15 L 50 60 L 120 60" fill="none" stroke="#0066cc" stroke-width="1.6"/>
+  <line x1="25" y1="40" x2="85" y2="96" stroke="#c9302c" stroke-width="1.6"/>
+  <text x="96" y="55" font-size="7.5" fill="#0066cc">완전보완 L자</text>
+  <text x="62" y="92" font-size="7.5" fill="#c9302c">완전대체 직선</text>
+</svg>
+<figcaption>MRS: 보완재 꺾임, 대체재 일정</figcaption>
+</figure>
+</div>
+<div class="cols">
+<div class="box key">
+<h4>예산제약선</h4>
+<ul>
+<li>P<sub>X</sub>X + P<sub>Y</sub>Y = I · 기울기 = −<b>P<sub>X</sub>/P<sub>Y</sub></b> (X의 상대가격)</li>
+<li>소득 변화 → <b>평행이동</b></li>
+<li>한 재화 가격↑ → 그 축 절편만 원점 쪽, <b>안쪽으로 회전</b></li>
+<li>소득과 모든 가격이 같은 비율로 변하면 불변</li>
+<li>예: 120만원, 고등어 4000, 망고 1000 → 절편 300 / 1200, 기울기 −4</li>
+</ul>
+</div>
+<div class="box key">
+<h4>무차별곡선 4가지 특성</h4>
+<ol style="margin:0;padding-left:4.5mm">
+<li>원점에서 멀수록 선호</li>
+<li>우하향</li>
+<li>교차하지 않음</li>
+<li><b>원점에 볼록</b> = <b>MRS 체감</b> = 극단보다 섞인 묶음 선호</li>
+</ol>
+<p><b>MRS</b>: X 1단위를 얻기 위해 포기하려는 Y의 양 = 무차별곡선 기울기(절댓값)</p>
+</div>
+<div class="box key">
+<h4>최적 선택</h4>
+<ul>
+<li>예산선 위 + 가장 높은 무차별곡선과 접점</li>
+<li><b>MRS = P<sub>X</sub>/P<sub>Y</sub></b> (주관적 교환비율 = 시장 교환비율)</li>
+<li>MRS &gt; P<sub>X</sub>/P<sub>Y</sub> → X를 늘림</li>
+<li>수요곡선: 가격별 최적점 연결</li>
+</ul>
+</div>
+<div class="box key">
+<h4>소득효과 · 대체효과 ★</h4>
+<ul>
+<li><b>가격효과 = 대체효과 + 소득효과</b></li>
+<li><b>대체효과</b>: 상대가격 변화 → 싸진 재화를 항상 더 삼 (방향 고정)</li>
+<li><b>소득효과</b>: 실질소득 변화. 정상재는 같은 방향, 열등재는 반대 방향</li>
+<li><b>정상재</b>: 소득↑ → 소비↑ · <b>열등재</b>: 소득↑ → 소비↓</li>
+<li><b>기펜재</b> = 열등재 + <b>소득효과 &gt; 대체효과</b> → 가격↑ 수요↑ (수요의 법칙 위배). 필기: 아직 발견 못함</li>
+<li>모든 기펜재는 열등재 (역은 성립 안 함)</li>
+</ul>
+</div>
+<div class="box">
+<h4>노동공급 (임금 = 여가의 가격)</h4>
+<ul>
+<li>임금↑ 대체효과: 여가↓, <b>노동↑</b></li>
+<li>임금↑ 소득효과: 여가↑, <b>노동↓</b> (여가 = 정상재)</li>
+<li>노동 증가 ⇔ 대체 &gt; 소득 · <b>노동 감소 ⇔ 소득 &gt; 대체</b></li>
+<li>합치면 <b>후방굴절</b> 노동공급곡선</li>
+</ul>
+</div>
+<div class="box">
+<h4>이자율 (2기간 소비)</h4>
+<ul>
+<li>이자율↑ = 현재소비의 가격↑</li>
+<li>대체효과: 현재소비↓, <b>저축↑</b> · 소득효과: 현재소비↑, <b>저축↓</b></li>
+<li>미래소비는 두 효과 모두 ↑ · <b>저축 변화는 불확실</b></li>
+</ul>
+</div>
+<div class="box">
+<h4>특수한 선호</h4>
+<ul>
+<li><b>완전대체재</b>(5천원권·1만원권): 우하향 직선, MRS 일정 → 싼 것만 삼</li>
+<li><b>완전보완재</b>(왼·오른 신발): L자 → 세트 단위로 삼</li>
+<li><b>둘 다 bads</b>: 우하향, <b>원점에 가까울수록</b> 선호</li>
+<li><b>하나만 bads</b>: <b>우상향</b>, goods↑·bads↓ 방향이 선호</li>
+</ul>
+</div>
+<div class="box type">
+<h4>나올 유형</h4>
+<ul>
+<li><b>볼록 = MRS 체감</b> T/F, 서술 <span class="src">2021F Q3 · 2025S Q29</span></li>
+<li><b>bads 무차별곡선</b> 그리기·서술 <span class="src">2021F Q6 · 2025S Q30</span></li>
+<li>완전대체/보완 모양 <span class="src">2021F Q9</span></li>
+<li><b>예산선 바깥 회전 = 틀림</b> <span class="src">2021F Q14 · 2025S Q15</span></li>
+<li><b>기펜재 틀린 서술</b> <span class="src">2021F Q1 · 2025S Q16</span></li>
+<li><b>임금↑ 노동↓ = SE &gt; IE? 거짓</b> <span class="src">2021F Q28 · 2025S Q17</span></li>
+<li>MRS = Y축 상대가격? 거짓 <span class="src">final Q19</span></li>
+<li>X 정상재·Y 열등재, P<sub>X</sub>↑ → X <b>감소</b>, Y <b>증가</b> <span class="ai">◇ AI 풀이: Y는 대체효과(+)와 소득효과(실질소득↓ → 열등재↑)가 모두 증가</span> <span class="src">2025S Q24</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ───────────── 23장 ───────────── -->
+<section class="chap">
+<h2>23장 국민소득의 측정</h2>
+<div class="cols">
+<div class="box key">
+<h4>GDP 정의 (단어별 암기)</h4>
+<p>일정 기간 동안 한 나라 <b>안에서</b> 생산된 모든 <b>최종</b> 재화와 서비스의 <b>시장가치</b></p>
+<ul>
+<li><b>국경 기준</b> (외국인이 국내에서 생산해도 포함) ↔ GNP는 국적 기준</li>
+<li>3면 등가: 생산 = 지출 = 소득 (모든 거래에 구매자와 판매자)</li>
+</ul>
+</div>
+<div class="box key">
+<h4>Y = C + I + G + NX</h4>
+<ul>
+<li><b>C</b>: 가계 지출. 임대료, <b>자가주택 귀속 임대료</b> 포함. 주택 구입비·대출 상환 제외</li>
+<li><b>I</b>: 기업 자본(공장·설비), <b>신축 주택</b>, <b>재고 증가</b>. <b>주식·채권 X</b></li>
+<li><b>G</b>: 정부의 재화·서비스 구입. <b>이전지출(연금, 실업급여) X</b></li>
+<li><b>NX</b> = 수출 − 수입</li>
+<li>한국(2018): C 48.6%, I 30.1% → 투자 비중 높음 · 미국(2015): C 68.4%</li>
+</ul>
+</div>
+<div class="box">
+<h4>포함 / 제외 판정</h4>
+<table>
+<tr><th>포함</th><th>제외</th></tr>
+<tr><td>올해 생산 신차<br>안 팔린 재고(재고투자)<br>귀속 임대료<br>수출되는 중간재(반도체)</td><td>중고품, 작년 재고 판매<br>불법 거래<br>가사노동·가정 내 생산<br>중간재, 이전지출, 금융자산</td></tr>
+</table>
+<ul>
+<li>외국산 기계 사업용 구입 → I↑ NX↓ <b>GDP 불변</b></li>
+<li>작년 재고 올해 판매 → C↑ I↓ <b>불변</b></li>
+<li>올해 생산·미판매 → 재고투자로 <b>포함</b></li>
+</ul>
+</div>
+<div class="box key">
+<h4>명목 · 실질 · 디플레이터</h4>
+<ul>
+<li>명목: <b>당해 가격</b> × 당해 수량 · 실질: <b>기준연도 가격</b> × 당해 수량</li>
+<li>기준연도엔 명목 = 실질</li>
+<li><b>GDP 디플레이터 = 명목 / 실질 × 100</b></li>
+<li>인플레이션율 = (올해 − 작년) / 작년 × 100</li>
+<li>성장률은 <b>실질 GDP</b>로 계산</li>
+<li>1인당 실질 GDP = 생활수준의 좋은 지표</li>
+</ul>
+</div>
+<div class="box">
+<h4>GDP와 후생</h4>
+<ul>
+<li><b>로버트 케네디(1968)</b>: GDP는 삶을 가치 있게 만드는 것만 빼고 다 측정 → 비판</li>
+<li>반영 못 함: <b>여가, 환경의 질, 비시장 활동(가사노동), 소득 분배</b></li>
+<li>시장 안 거치는 생산 제외 → <b>개발도상국 GDP 과소평가, 여성 노동 저평가</b></li>
+<li>그래도 1인당 GDP 높은 나라가 기대수명·교육 등 좋음</li>
+</ul>
+</div>
+<div class="box type">
+<h4>나올 유형</h4>
+<ul>
+<li><b>GDP 포함 사건 고르기</b> (중고 아파트, 해외공장, 가정 요리, 재고) <span class="src">2025S Q18</span> <span class="ai">◇ 정답: 국내 공장 생산·재고</span></li>
+<li>GDP 구성 틀린 서술: "정부지출(이전지출 포함)" <span class="src">2025S Q19</span> <span class="ai">◇</span></li>
+<li>GDP와 후생: 개도국 과소평가가 옳음 <span class="src">2025S Q20</span> <span class="ai">◇</span></li>
+<li>재고차 판매 GDP 증가? 거짓 <span class="src">2019S Q17</span></li>
+<li>디플레이터 계산 <span class="src">2019S Q4</span></li>
+<li>피자·라떼 명목/실질/디플레이터 표 계산</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ───────────── 24장 ───────────── -->
+<section class="chap">
+<h2>24장 생계비의 측정</h2>
+<div class="cols">
+<div class="box key">
+<h4>CPI 계산 5단계</h4>
+<ol style="margin:0;padding-left:4.5mm">
+<li>꾸러미(바구니) 고정</li>
+<li>가격 조사</li>
+<li>꾸러미 비용 계산</li>
+<li>기준연도 선택, <b>CPI = 올해 비용 / 기준연도 비용 × 100</b></li>
+<li>인플레이션율 = (CPI<sub>t</sub> − CPI<sub>t−1</sub>) / CPI<sub>t−1</sub> × 100</li>
+</ol>
+<p class="src">꾸러미 비중: 주거 42.2% 최대, 교통 15.3%, 음식 15.0%</p>
+</div>
+<div class="box key">
+<h4>CPI의 문제점 3가지 → 모두 <b>과대평가</b></h4>
+<ul>
+<li><b>대체편향</b>: 싸진 재화로 대체하는 것 미반영</li>
+<li><b>신제품 도입</b>: 선택 폭↑ = 화폐가치↑ 미반영</li>
+<li><b>측정 안 되는 품질 변화</b></li>
+<li>문제: 연금·기초생계비·공공사업 단가가 CPI에 연동 → <b>과다 지급, 재정 낭비</b></li>
+</ul>
+</div>
+<div class="box key">
+<h4>CPI vs GDP 디플레이터</h4>
+<table>
+<tr><th></th><th>CPI</th><th>디플레이터</th></tr>
+<tr><td>대상</td><td>소비자 구입품</td><td>국내 생산 전부</td></tr>
+<tr><td>꾸러미</td><td>고정</td><td>매년 바뀜</td></tr>
+<tr><td>수입 소비재</td><td class="o">O</td><td class="x">X</td></tr>
+<tr><td>국내 생산 자본재</td><td class="x">X</td><td class="o">O</td></tr>
+</table>
+<ul>
+<li>국산 산업용 로봇·트랙터 가격↑ → 디플레이터만</li>
+<li>이탈리아산 청바지·수입 원유↑ → CPI만 (석유파동 때 CPI가 더 오름)</li>
+<li>국산 쌀 → 둘 다</li>
+</ul>
+</div>
+<div class="box">
+<h4>PCE · 근원지수 <span class="ai">필기 내용 (LN 없음)</span></h4>
+<ul>
+<li>PCE(개인소비지출 물가지수): <b>대체효과 고려</b>(꾸러미 변경)</li>
+<li>CPI는 도시만, PCE는 시골도 조사 → <b>대상 집단 다름</b></li>
+<li><b>근원(Core)</b> CPI/PCE: <b>식품·에너지 제외</b> (일시적·대외 요인 변동 제거)</li>
+</ul>
+</div>
+<div class="box key">
+<h4>화폐가치 환산 · 이자율</h4>
+<ul>
+<li><b>오늘 가치 = T년 금액 × (오늘 물가 / T년 물가)</b></li>
+<li>예: 1963 최저임금 $1.25 × 234.6/30.9 = $9.49 (2013년 기준)</li>
+<li><b>물가연동제</b>: 금액을 인플레이션에 자동 조정 (임금 계약, 연금)</li>
+<li><b>실질이자율 = 명목이자율 − 인플레이션율</b> (필기: 피셔 효과)</li>
+<li>명목 = 돈의 증가율, 실질 = 구매력 증가율</li>
+</ul>
+</div>
+<div class="box type">
+<h4>나올 유형</h4>
+<ul>
+<li><b>CPI 문제점 틀린 서술</b>: "연금이 적정보다 <b>적게</b> 지급" → 과다 지급이 맞음 <span class="src">2025S Q21</span> <span class="ai">◇</span></li>
+<li><b>CPI vs 디플레이터 틀린 서술</b>: "근원 CPI는 식료품·에너지로 <b>구성</b>" → 제외가 맞음 <span class="src">2025S Q22</span> <span class="ai">◇</span></li>
+<li><b>CPI vs PCE 틀린 서술</b>: "대상 집단이 <b>동일</b>" <span class="src">2025S Q23</span> <span class="ai">◇ 필기 근거</span></li>
+<li>국산 자본재 가격↑ → 디플레이터만 <span class="src">2019S Q18</span></li>
+<li>CPI 문제점 옳은 것 <span class="src">2019S Q25</span></li>
+<li>과거 금액 환산 <span class="src">2019S Q6</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ───────────── 25장 ───────────── -->
+<section class="chap">
+<h2>25장 생산과 성장</h2>
+<div class="cols">
+<div class="box key">
+<h4>생산성과 생산함수</h4>
+<ul>
+<li><b>생산성</b> = 노동 1단위가 만드는 재화·서비스 양 = <b>Y/L</b> → 생활수준 결정</li>
+<li>Y = A·F(L, K, H, N)</li>
+<li><b>규모에 대한 수익불변</b>: 모든 투입 x배 → 산출 x배</li>
+<li>양변을 L로 나누면 <b>Y/L = A·F(1, K/L, H/L, N/L)</b></li>
+<li>지수 합 &gt; 1 체증, = 1 불변, &lt; 1 체감</li>
+</ul>
+</div>
+<div class="box key">
+<h4>생산성 결정요인 4가지</h4>
+<ol style="margin:0;padding-left:4.5mm">
+<li><b>물적 자본</b>(K/L): 기계·건물</li>
+<li><b>인적 자본</b>(H/L): 교육·훈련으로 얻은 지식·기술</li>
+<li><b>자연자원</b>(N/L): 재생 가능(숲) / 불가능(석유)</li>
+<li><b>기술적 지식</b>(A): 사회의 이해</li>
+</ol>
+<p>기술 = 사회의 이해(교과서) vs 인적 자본 = 노동자가 그것을 익힌 것</p>
+<p>자원이 없어도 성장 가능 (일본, 한국)</p>
+</div>
+<div class="box">
+<h4>성장 정책</h4>
+<ul>
+<li><b>저축·투자</b>: 현재 소비 희생 필요. <b>수확체감</b> → 높은 성장은 <b>일시적</b>, 소득 <b>수준</b>은 영구적으로↑</li>
+<li><b>따라잡기 효과</b>: 가난한 나라가 더 빨리 성장 (한국 6%+ vs 미국 2%, 1960–90)</li>
+<li><b>해외투자</b>: 직접투자(FDI, 외국 기업이 직접 소유·운영) / 간접투자(주식·채권). 수익 일부가 외국으로 → GNP 증가 &lt; GDP 증가</li>
+<li><b>교육</b>: 인적 자본 + 외부효과. 위험: <b>두뇌유출</b></li>
+<li><b>건강과 영양</b></li>
+<li><b>재산권·정치적 안정</b>: 투자 유인</li>
+<li><b>자유무역</b>(외부지향) &gt; 수입 제한(내부지향)</li>
+<li><b>연구개발</b>: 지식은 공공재 성격 → 특허·지원</li>
+<li><b>인구 증가</b>: 자원 압박(<b>맬서스</b>, 빗나감), <b>자본 희석</b>(K/L↓), 기술 진보 촉진 가능</li>
+</ul>
+</div>
+<div class="box type">
+<h4>나올 유형 (2019S에 집중)</h4>
+<ul>
+<li>용어 단답: <b>따라잡기 효과</b>(catch-up), <b>맬서스</b>, <b>해외직접투자</b> <span class="src">2019S Q5, 7, 8</span></li>
+<li>인구 증가가 자본에 영향 없음 → 거짓 <span class="src">2019S Q26</span></li>
+<li><b>서술: 생산성 정의 + 생산함수로 4대 결정요인</b> <span class="src">2019S Q32</span></li>
+<li>토론: 빈곤국 성장 정책 a–g 평가 <span class="src">LN p.19</span></li>
+<li>계산: 생산성 = GDP/노동자 수, CRS에서 투입 10% → 산출 10%</li>
+</ul>
+</div>
+</div>
+
+<h2 style="margin-top:4mm">서술형 답안 뼈대 <span class="tag">핵심 단어를 꼭 넣을 것</span></h2>
+<table>
+<tr><th style="width:26%">문제</th><th>답안 핵심</th></tr>
+<tr><td>이익 0인데 왜 영업? (14장)</td><td>경제적 이익은 <b>암묵적 비용(기회비용)</b>까지 뺀 값 → 0이면 모든 기회비용을 보상받음, <b>회계적 이익은 +</b> → 퇴장 유인 없음</td></tr>
+<tr><td>셧다운 vs 퇴장 (14장)</td><td>단기 P &lt; AVC, FC는 <b>매몰비용</b>이라 무시 / 장기 P &lt; ATC, FC 회피 가능</td></tr>
+<tr><td>독점의 DWL (15장)</td><td>MR &lt; P → MR = MC에서 Q, 수요곡선에서 P → <b>P &gt; MC, 과소생산</b> → D·MC 사이 삼각형</td></tr>
+<tr><td>자연독점 가격규제 (15장)</td><td>위 15장 ③ 참고: MC 방식(효율, 손실·보조금, 비용절감 유인↓) / AC 방식(손실 없음, DWL)</td></tr>
+<tr><td>무차별곡선 볼록 (21장)</td><td><b>MRS 체감</b>: X를 많이 가질수록 X 1단위를 위해 포기하려는 Y가 줄어듦 → <b>극단적 묶음보다 섞인 묶음 선호</b></td></tr>
+<tr><td>bads 그래프 (21장)</td><td>X bads, Y goods → <b>우상향</b>, 후생 증가 방향 = <b>왼쪽 위</b>(X↓ Y↑). 둘 다 bads → 우하향, <b>원점 쪽</b>이 선호</td></tr>
+<tr><td>후방굴절 노동공급 (21장)</td><td>임금 = 여가의 가격. 대체효과 노동↑, 소득효과 노동↓ → 저임금 구간 대체 &gt; 소득, 고임금 구간 소득 &gt; 대체</td></tr>
+<tr><td>GDP와 후생 (23장)</td><td>여가·환경·비시장 활동·분배 미반영(케네디 비판) + 그래도 1인당 GDP는 삶의 질과 상관 → 좋은 지표</td></tr>
+<tr><td>CPI 문제점 (24장)</td><td>대체편향·신제품·품질 변화 → <b>과대평가</b> → 연동 공공지출 낭비</td></tr>
+<tr><td>생산성 결정요인 (25장)</td><td>Y/L 정의 → Y = A·F(L,K,H,N), CRS → Y/L = A·F(1, K/L, H/L, N/L) → 4요인</td></tr>
+</table>
+
+<p class="legend">★ 필기·LN 강조 · 회색 출처 = 기출 문항 번호 · ◇ AI 풀이 = 원본에 정답이 없어 AI가 판단한 답(2025S 전 문항, PCE 관련). 필기에만 있는 내용(가격차별 급수, PCE, 피셔 효과 명칭)은 그렇게 표시함.</p>
+</section>
+
+</body>
+</html>

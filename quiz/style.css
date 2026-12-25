@@ -223,3 +223,4 @@ select {
 .reveal { flex: none; }
 .msg.error .link { color: var(--ng); text-decoration: underline; padding: 0; font-size: 14px; }
 .chat-form .btn { flex: none; white-space: nowrap; }
+.reveal, #gmodel-load { flex: none; white-space: nowrap; }

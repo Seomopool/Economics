@@ -47,6 +47,11 @@ export async function listModels(key) {
   return out;
 }
 
+// 키와 모델 확인 (models.get)
+export async function getModel(key, model) {
+  return (await call(`/models/${model}`, key)).json();
+}
+
 const ver = (id) => parseFloat((id.match(/gemini-(\d+(?:\.\d+)?)/) || [])[1] || '0');
 const unstable = (id) => /(preview|exp|latest)/.test(id);
 

@@ -30,7 +30,10 @@ const state = {
 
 const getKey = () => store.get('quiz.key', '');
 const getGKey = () => store.get('quiz.gkey', '');
-const getGModel = () => store.get('quiz.gmodel', '');
+const GEMINI_DEFAULT = 'gemini-3.8-flash';
+// 기본 모델을 3.8 Flash로 한 번 맞춤 (이후에는 사용자가 고른 값 유지)
+if (!store.get('quiz.gmig38', false)) { store.set('quiz.gmodel', GEMINI_DEFAULT); store.set('quiz.gmig38', true); }
+const getGModel = () => store.get('quiz.gmodel', GEMINI_DEFAULT);
 // 사용할 AI: 저장된 선택, 없으면 키가 있는 쪽
 const provider = () => store.get('quiz.provider', getKey() || !getGKey() ? 'claude' : 'gemini');
 const aiReady = () => (provider() === 'gemini' ? !!(getGKey() && getGModel()) : !!getKey());
@@ -508,7 +511,7 @@ function errMsg(err) {
     if (err.status === 0) return '네트워크 오류';
     if (err.status === 400 && /key/i.test(err.message)) return 'Gemini API 키가 올바르지 않습니다.';
     if (err.status === 403) return '이 Gemini 키로는 사용할 수 없습니다.';
-    if (err.status === 404) return '모델을 찾을 수 없습니다. 설정에서 모델 목록을 다시 불러오세요.';
+    if (err.status === 404) return '모델을 찾을 수 없습니다. 설정에서 모델 이름을 확인하세요.';
     if (err.status === 429) return '요청이 많거나 무료 한도를 넘었습니다. 잠시 후 다시 시도하세요.';
     return `오류 ${err.status}: ${err.message}`;
   }
@@ -538,10 +541,8 @@ function setProv(v) {
 }
 
 function fillModels(models, selected) {
-  const sel = $('#gmodel');
-  sel.replaceChildren(...models.map((m) => h('option', { value: m.id, selected: m.id === selected }, m.id)));
-  if (selected && !models.some((m) => m.id === selected)) sel.prepend(h('option', { value: selected, selected: true }, selected));
-  if (!sel.options.length) sel.append(h('option', { value: '' }, '목록 불러오기를 누르세요'));
+  $('#gmodel-list').replaceChildren(...models.map((m) => h('option', { value: m.id })));
+  if (selected != null) $('#gmodel').value = selected;
 }
 
 async function loadModels() {
@@ -552,10 +553,9 @@ async function loadModels() {
   try {
     const models = await gemini.listModels(key);
     if (!models.length) { st.textContent = '사용할 수 있는 모델이 없습니다'; return; }
-    const cur = $('#gmodel').value;
-    fillModels(models, models.some((m) => m.id === cur) ? cur : gemini.pickDefault(models));
+    fillModels(models, null);
     store.set('quiz.gmodels', models);
-    st.textContent = `${models.length}개`;
+    st.textContent = `${models.length}개 · 모델 칸을 눌러 선택`;
   } catch (err) {
     st.textContent = errMsg(err);
   }
@@ -616,23 +616,20 @@ function initSettings() {
         }
       } else {
         if (!g) { setSaveState('Gemini API 키를 입력하세요', true); return; }
-        if (g !== getGKey() || !$('#gmodel').value) {
+        const m = $('#gmodel').value.trim();
+        if (!m) { setSaveState('모델 이름을 입력하세요', true); return; }
+        if (g !== getGKey() || m !== getGModel()) {
           try {
-            const models = await gemini.listModels(g);
-            if (!models.length) { setSaveState('이 키로 쓸 수 있는 모델이 없습니다', true); return; }
-            const cur = $('#gmodel').value;
-            fillModels(models, models.some((m) => m.id === cur) ? cur : gemini.pickDefault(models));
-            store.set('quiz.gmodels', models);
+            await gemini.getModel(g, m);
           } catch (err) {
-            if (!(err instanceof gemini.GeminiError) || err.status !== 0) { setSaveState(errMsg(err), true); $('#gkey-input').focus(); return; }
+            if (!(err instanceof gemini.GeminiError) || err.status !== 0) { setSaveState(errMsg(err), true); return; }
           }
         }
-        if (!$('#gmodel').value) { setSaveState('모델을 고르세요', true); return; }
       }
       if (v) store.set('quiz.key', v); else store.del('quiz.key');
       if (g) store.set('quiz.gkey', g); else store.del('quiz.gkey');
-      const m = $('#gmodel').value;
-      if (m) store.set('quiz.gmodel', m);
+      const gm = $('#gmodel').value.trim();
+      if (gm) store.set('quiz.gmodel', gm);
       store.set('quiz.provider', draftProvider);
       $('#settings').close();
       renderAll();
@@ -642,7 +639,7 @@ function initSettings() {
     }
   });
   $('#key-clear').addEventListener('click', () => {
-    if (draftProvider === 'gemini') { store.del('quiz.gkey'); store.del('quiz.gmodel'); store.del('quiz.gmodels'); $('#gkey-input').value = ''; fillModels([], ''); }
+    if (draftProvider === 'gemini') { store.del('quiz.gkey'); store.del('quiz.gmodels'); $('#gkey-input').value = ''; fillModels([], GEMINI_DEFAULT); }
     else { store.del('quiz.key'); $('#key-input').value = ''; }
     renderAll();
   });

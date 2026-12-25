@@ -49,8 +49,9 @@
       <div class="inline"><input id="gkey-input" class="key" type="password" autocomplete="new-password" data-1p-ignore data-lpignore="true" spellcheck="false" autocapitalize="off" placeholder="AIza…"><button type="button" class="btn ghost sm reveal" data-for="gkey-input">보기</button></div>
       <label for="gmodel">모델</label>
       <div class="inline">
-        <select id="gmodel"></select>
-        <button type="button" id="gmodel-load" class="btn ghost sm">목록 불러오기</button>
+        <input id="gmodel" type="text" list="gmodel-list" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="gemini-3.8-flash">
+        <datalist id="gmodel-list"></datalist>
+        <button type="button" id="gmodel-load" class="btn ghost sm">목록</button>
       </div>
       <p class="muted small" id="gmodel-state"></p>
     </div>

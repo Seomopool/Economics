@@ -209,3 +209,11 @@ dialog .small { margin: 8px 0 0; }
 }
 .chip.miss { background: var(--ng-bg); color: var(--ng); }
 #after > .actions { margin-top: 16px; }
+.pbox { margin-top: 14px; }
+.pbox label { margin-top: 10px; }
+#prov-seg { margin-bottom: 4px; }
+select {
+  font: inherit; font-size: 15px; color: var(--ink); flex: 1; min-width: 0;
+  border: 1px solid var(--hair); border-radius: 12px; padding: 10px 12px; background: var(--canvas);
+}
+.ai-name { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 8px; }

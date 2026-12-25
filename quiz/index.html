@@ -35,9 +35,26 @@
 <dialog id="settings">
   <form id="key-form" method="dialog">
     <h2>설정</h2>
-    <label for="key-input">Anthropic API 키</label>
-    <input id="key-input" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…">
-    <p class="muted small">이 브라우저에만 저장 · <span id="key-state"></span></p>
+    <label>AI</label>
+    <div class="seg" id="prov-seg" role="group" aria-label="AI">
+      <button type="button" class="seg-btn" data-v="claude">Claude</button>
+      <button type="button" class="seg-btn" data-v="gemini">Gemini</button>
+    </div>
+    <div id="claude-box" class="pbox">
+      <label for="key-input">Anthropic API 키</label>
+      <input id="key-input" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…">
+    </div>
+    <div id="gemini-box" class="pbox" hidden>
+      <label for="gkey-input">Gemini API 키</label>
+      <input id="gkey-input" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…">
+      <label for="gmodel">모델</label>
+      <div class="inline">
+        <select id="gmodel"></select>
+        <button type="button" id="gmodel-load" class="btn ghost sm">목록 불러오기</button>
+      </div>
+      <p class="muted small" id="gmodel-state"></p>
+    </div>
+    <p class="muted small">키는 이 브라우저에만 저장</p>
     <div class="actions">
       <button type="button" id="key-clear" class="btn ghost sm">삭제</button>
       <button type="button" id="key-close" class="btn ghost sm">닫기</button>

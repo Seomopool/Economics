@@ -1,5 +1,6 @@
 import { QUESTIONS as SET1, CHAPTERS } from './data.js';
 import { QUESTIONS2 as SET2 } from './data2.js';
+import * as gemini from './gemini.js';
 
 const QUESTIONS = [...SET1.map((q) => ({ ...q, s: 1 })), ...SET2.map((q) => ({ ...q, s: 2 }))];
 
@@ -28,6 +29,12 @@ const state = {
 };
 
 const getKey = () => store.get('quiz.key', '');
+const getGKey = () => store.get('quiz.gkey', '');
+const getGModel = () => store.get('quiz.gmodel', '');
+// 사용할 AI: 저장된 선택, 없으면 키가 있는 쪽
+const provider = () => store.get('quiz.provider', getKey() || !getGKey() ? 'claude' : 'gemini');
+const aiReady = () => (provider() === 'gemini' ? !!(getGKey() && getGModel()) : !!getKey());
+const aiName = () => (provider() === 'gemini' ? `Gemini · ${getGModel()}` : 'Claude Sonnet');
 
 // ───────── helpers ─────────
 const $ = (s, el = document) => el.querySelector(s);
@@ -255,7 +262,7 @@ function submit(q, form, oxValue) {
   store.set('quiz.progress', state.progress);
   if (p.ok === false) addMiss(q);
   renderAll();
-  if (q.t === 'essay' && getKey()) grade(q);
+  if (q.t === 'essay' && aiReady()) grade(q);
   $('#after')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -325,7 +332,7 @@ function gradeCard(q, p) {
       h('p', { class: 'fb' }, g.feedback),
       h('div', { class: 'actions' }, h('button', { class: 'btn ghost sm', onclick: () => grade(q) }, '다시 채점')));
   } else {
-    const hasKey = !!getKey();
+    const hasKey = aiReady();
     card.append(
       h('h3', {}, '채점'),
       h('p', { class: 'muted' }, p.gradeError || (hasKey ? '' : '채점 보류 · API 키 필요')),
@@ -351,13 +358,17 @@ const GRADE_SCHEMA = {
 
 async function grade(q) {
   const p = state.progress[q.id];
-  if (!p || !getKey()) return;
+  if (!p || !aiReady()) return;
   p.grading = true; delete p.gradeError;
   rerenderIfCurrent(q);
   try {
-    const client = await getClient();
     const system = '너는 대학교 경제학개론(맨큐) 조교다. 학생의 논술형 답안을 모범답안과 채점 기준에 비추어 10점 만점으로 엄격하지만 공정하게 채점한다. 모범답안과 표현이 달라도 경제학적으로 맞으면 인정한다. 모든 문장은 한국어로, 간결하게 쓴다.';
     const user = `[문제]\n${stripTags(q.q)}\n\n[모범답안]\n${stripTags(q.m)}\n\n[채점 기준]\n${q.r.map((r, i) => `${i + 1}. ${r}`).join('\n')}${q.open ? '\n(정답이 하나로 정해지지 않은 토론형 문제. 논리와 개념 활용을 평가)' : ''}\n\n[학생 답안]\n${p.ans}`;
+    let g;
+    if (provider() === 'gemini') {
+      g = await gemini.generateJSON({ key: getGKey(), model: getGModel(), system, user, schema: GRADE_SCHEMA });
+    } else {
+    const client = await getClient();
     const res = await client.beta.messages.create({
       model: MODEL,
       max_tokens: 8000,
@@ -369,8 +380,13 @@ async function grade(q) {
     });
     if (res.stop_reason === 'refusal') throw new Error('채점할 수 없는 답안입니다.');
     const text = res.content.filter((b) => b.type === 'text').map((b) => b.text).join('');
-    const g = JSON.parse(text);
+    g = JSON.parse(text);
+    }
     g.max = 10;
+    for (const k of ['good', 'missing']) if (!Array.isArray(g[k])) g[k] = [];
+    g.score = Math.round(Number(g.score) || 0);
+    g.feedback = String(g.feedback || '');
+    g.verdict = String(g.verdict || '');
     g.score = Math.max(0, Math.min(10, g.score));
     p.grade = g;
     if (g.score < 6) addMiss(q);
@@ -405,9 +421,9 @@ function chatCard(q, p) {
   ta.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); }
   });
-  const hasKey = !!getKey();
+  const hasKey = aiReady();
   return h('section', { class: 'card sub chat' },
-    h('h3', {}, 'AI에게 질문'),
+    h('h3', {}, 'AI에게 질문', hasKey ? h('span', { class: 'ai-name' }, aiName()) : null),
     log,
     hasKey ? form : h('div', { class: 'actions' }, h('span', { class: 'muted' }, 'API 키 필요'), h('button', { class: 'btn ghost sm', onclick: openSettings }, 'API 키 입력')));
 }
@@ -437,6 +453,15 @@ async function ask(q, p, ta, send, log) {
   log.append(out);
   out.scrollIntoView({ block: 'nearest' });
   try {
+    let reply;
+    if (provider() === 'gemini') {
+      const r = await gemini.streamText({
+        key: getGKey(), model: getGModel(), system: chatSystem(q, p),
+        messages: hist.map((m) => ({ role: m.role, content: m.content })),
+        onText: (snap) => { out.classList.remove('pending'); out.innerHTML = md(snap); },
+      });
+      reply = r.text || (r.finish === 'SAFETY' || r.finish === 'BLOCKED' ? '답변할 수 없는 질문입니다.' : r.finish === 'MAX_TOKENS' ? '답변이 길이 제한에 걸렸습니다.' : '');
+    } else {
     const client = await getClient();
     const stream = client.beta.messages.stream({
       model: MODEL,
@@ -449,8 +474,9 @@ async function ask(q, p, ta, send, log) {
     });
     stream.on('text', (_d, snap) => { out.classList.remove('pending'); out.innerHTML = md(snap); });
     const final = await stream.finalMessage();
-    const reply = final.content.filter((b) => b.type === 'text').map((b) => b.text).join('')
+    reply = final.content.filter((b) => b.type === 'text').map((b) => b.text).join('')
       || (final.stop_reason === 'refusal' ? '답변할 수 없는 질문입니다.' : '');
+    }
     hist.push({ role: 'assistant', content: reply });
     out.classList.remove('pending');
     out.innerHTML = md(reply);
@@ -477,6 +503,14 @@ async function getClient() {
 }
 
 function errMsg(err) {
+  if (err instanceof gemini.GeminiError) {
+    if (err.status === 0) return '네트워크 오류';
+    if (err.status === 400 && /key/i.test(err.message)) return 'Gemini API 키가 올바르지 않습니다.';
+    if (err.status === 403) return '이 Gemini 키로는 사용할 수 없습니다.';
+    if (err.status === 404) return '모델을 찾을 수 없습니다. 설정에서 모델 목록을 다시 불러오세요.';
+    if (err.status === 429) return '요청이 많거나 무료 한도를 넘었습니다. 잠시 후 다시 시도하세요.';
+    return `오류 ${err.status}: ${err.message}`;
+  }
   const A = sdk;
   if (A) {
     if (err instanceof A.AuthenticationError) return 'API 키가 올바르지 않습니다.';
@@ -489,28 +523,73 @@ function errMsg(err) {
 }
 
 // ───────── settings ─────────
+let draftProvider = 'claude';
+
+function setProv(v) {
+  draftProvider = v;
+  for (const b of document.querySelectorAll('#prov-seg .seg-btn')) {
+    const on = b.dataset.v === v;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  $('#claude-box').hidden = v !== 'claude';
+  $('#gemini-box').hidden = v !== 'gemini';
+}
+
+function fillModels(models, selected) {
+  const sel = $('#gmodel');
+  sel.replaceChildren(...models.map((m) => h('option', { value: m.id, selected: m.id === selected }, m.id)));
+  if (selected && !models.some((m) => m.id === selected)) sel.prepend(h('option', { value: selected, selected: true }, selected));
+  if (!sel.options.length) sel.append(h('option', { value: '' }, '목록 불러오기를 누르세요'));
+}
+
+async function loadModels() {
+  const key = $('#gkey-input').value.trim();
+  const st = $('#gmodel-state');
+  if (!key) { st.textContent = 'Gemini API 키를 먼저 입력하세요'; return; }
+  st.textContent = '불러오는 중…';
+  try {
+    const models = await gemini.listModels(key);
+    if (!models.length) { st.textContent = '사용할 수 있는 모델이 없습니다'; return; }
+    const cur = $('#gmodel').value;
+    fillModels(models, models.some((m) => m.id === cur) ? cur : gemini.pickDefault(models));
+    store.set('quiz.gmodels', models);
+    st.textContent = `${models.length}개`;
+  } catch (err) {
+    st.textContent = errMsg(err);
+  }
+}
+
 function openSettings() {
-  const dlg = $('#settings');
-  const input = $('#key-input');
-  input.value = getKey();
-  $('#key-state').textContent = getKey() ? '저장됨' : '';
-  dlg.showModal();
-  input.focus();
+  $('#key-input').value = getKey();
+  $('#gkey-input').value = getGKey();
+  fillModels(store.get('quiz.gmodels', []), getGModel());
+  $('#gmodel-state').textContent = '';
+  setProv(provider());
+  $('#settings').showModal();
 }
 
 function initSettings() {
   $('#open-settings').addEventListener('click', openSettings);
-  $('#key-form').addEventListener('submit', (e) => {
+  for (const b of document.querySelectorAll('#prov-seg .seg-btn')) b.addEventListener('click', () => setProv(b.dataset.v));
+  $('#gmodel-load').addEventListener('click', loadModels);
+  $('#key-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const v = $('#key-input').value.trim();
+    const g = $('#gkey-input').value.trim();
     if (v) store.set('quiz.key', v); else store.del('quiz.key');
+    if (g) store.set('quiz.gkey', g); else store.del('quiz.gkey');
+    store.set('quiz.provider', draftProvider);
+    if (draftProvider === 'gemini' && g && !$('#gmodel').value) await loadModels();
+    const m = $('#gmodel').value;
+    if (m) store.set('quiz.gmodel', m); else store.del('quiz.gmodel');
+    if (draftProvider === 'gemini' && !m) return; // 모델을 못 골랐으면 창을 닫지 않음
     $('#settings').close();
     renderAll();
   });
   $('#key-clear').addEventListener('click', () => {
-    store.del('quiz.key');
-    $('#key-input').value = '';
-    $('#key-state').textContent = '';
+    if (draftProvider === 'gemini') { store.del('quiz.gkey'); store.del('quiz.gmodel'); store.del('quiz.gmodels'); $('#gkey-input').value = ''; fillModels([], ''); }
+    else { store.del('quiz.key'); $('#key-input').value = ''; }
     renderAll();
   });
   $('#key-close').addEventListener('click', () => $('#settings').close());
@@ -543,7 +622,7 @@ function renderAll() {
   renderGrid();
   renderQuestion();
   renderNav();
-  $('#key-dot').classList.toggle('on', !!getKey());
+  $('#key-dot').classList.toggle('on', aiReady());
 }
 
 function init() {

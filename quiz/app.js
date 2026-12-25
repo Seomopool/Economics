@@ -337,6 +337,7 @@ function gradeCard(q, p) {
       h('h3', {}, '채점'),
       h('p', { class: 'muted' }, p.gradeError || (hasKey ? '' : '채점 보류 · API 키 필요')),
       h('div', { class: 'actions' },
+        p.gradeError ? h('button', { class: 'btn ghost sm', onclick: openSettings }, 'API 키 변경') : null,
         hasKey ? h('button', { class: 'btn primary sm', onclick: () => grade(q) }, '채점') : h('button', { class: 'btn ghost sm', onclick: openSettings }, 'API 키 입력')));
   }
   return card;
@@ -485,7 +486,7 @@ async function ask(q, p, ta, send, log) {
     hist.pop();
     out.classList.remove('pending');
     out.classList.add('error');
-    out.textContent = errMsg(err);
+    out.replaceChildren(errMsg(err), ' ', h('button', { class: 'link', onclick: openSettings }, 'API 키 변경'));
   } finally {
     send.disabled = false;
   }
@@ -560,7 +561,28 @@ async function loadModels() {
   }
 }
 
+// 키 확인: 잘못된 키면 오류 메시지, 정상(또는 네트워크 문제로 확인 불가)이면 ''
+async function verifyClaude(key) {
+  try {
+    if (!sdk) sdk = (await import(SDK_URL)).default;
+    await new sdk({ apiKey: key, dangerouslyAllowBrowser: true }).models.list({ limit: 1 });
+    return '';
+  } catch (err) {
+    if (sdk && (err instanceof sdk.AuthenticationError || err instanceof sdk.PermissionDeniedError)) return errMsg(err);
+    return '';
+  }
+}
+
+function setSaveState(t, bad) {
+  const el = $('#save-state');
+  el.textContent = t;
+  el.classList.toggle('bad', !!bad);
+}
+
 function openSettings() {
+  setSaveState('');
+  for (const i of document.querySelectorAll('#settings input[type=text].key')) i.type = 'password';
+  for (const b of document.querySelectorAll('.reveal')) b.textContent = '보기';
   $('#key-input').value = getKey();
   $('#gkey-input').value = getGKey();
   fillModels(store.get('quiz.gmodels', []), getGModel());
@@ -573,19 +595,51 @@ function initSettings() {
   $('#open-settings').addEventListener('click', openSettings);
   for (const b of document.querySelectorAll('#prov-seg .seg-btn')) b.addEventListener('click', () => setProv(b.dataset.v));
   $('#gmodel-load').addEventListener('click', loadModels);
+  for (const btn of document.querySelectorAll('.reveal')) btn.addEventListener('click', () => {
+    const i = $('#' + btn.dataset.for);
+    i.type = i.type === 'password' ? 'text' : 'password';
+    btn.textContent = i.type === 'password' ? '보기' : '숨기기';
+  });
   $('#key-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const v = $('#key-input').value.trim();
     const g = $('#gkey-input').value.trim();
-    if (v) store.set('quiz.key', v); else store.del('quiz.key');
-    if (g) store.set('quiz.gkey', g); else store.del('quiz.gkey');
-    store.set('quiz.provider', draftProvider);
-    if (draftProvider === 'gemini' && g && !$('#gmodel').value) await loadModels();
-    const m = $('#gmodel').value;
-    if (m) store.set('quiz.gmodel', m); else store.del('quiz.gmodel');
-    if (draftProvider === 'gemini' && !m) return; // 모델을 못 골랐으면 창을 닫지 않음
-    $('#settings').close();
-    renderAll();
+    const save = $('#key-form button[type=submit]');
+    save.disabled = true;
+    setSaveState('키 확인 중…');
+    try {
+      if (draftProvider === 'claude') {
+        if (!v) { setSaveState('Anthropic API 키를 입력하세요', true); return; }
+        if (v !== getKey()) {
+          const bad = await verifyClaude(v);
+          if (bad) { setSaveState(bad, true); $('#key-input').focus(); return; }
+        }
+      } else {
+        if (!g) { setSaveState('Gemini API 키를 입력하세요', true); return; }
+        if (g !== getGKey() || !$('#gmodel').value) {
+          try {
+            const models = await gemini.listModels(g);
+            if (!models.length) { setSaveState('이 키로 쓸 수 있는 모델이 없습니다', true); return; }
+            const cur = $('#gmodel').value;
+            fillModels(models, models.some((m) => m.id === cur) ? cur : gemini.pickDefault(models));
+            store.set('quiz.gmodels', models);
+          } catch (err) {
+            if (!(err instanceof gemini.GeminiError) || err.status !== 0) { setSaveState(errMsg(err), true); $('#gkey-input').focus(); return; }
+          }
+        }
+        if (!$('#gmodel').value) { setSaveState('모델을 고르세요', true); return; }
+      }
+      if (v) store.set('quiz.key', v); else store.del('quiz.key');
+      if (g) store.set('quiz.gkey', g); else store.del('quiz.gkey');
+      const m = $('#gmodel').value;
+      if (m) store.set('quiz.gmodel', m);
+      store.set('quiz.provider', draftProvider);
+      $('#settings').close();
+      renderAll();
+    } finally {
+      save.disabled = false;
+      if ($('#save-state').textContent === '키 확인 중…') setSaveState('');
+    }
   });
   $('#key-clear').addEventListener('click', () => {
     if (draftProvider === 'gemini') { store.del('quiz.gkey'); store.del('quiz.gmodel'); store.del('quiz.gmodels'); $('#gkey-input').value = ''; fillModels([], ''); }

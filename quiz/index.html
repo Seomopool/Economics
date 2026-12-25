@@ -42,11 +42,11 @@
     </div>
     <div id="claude-box" class="pbox">
       <label for="key-input">Anthropic API 키</label>
-      <input id="key-input" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…">
+      <div class="inline"><input id="key-input" class="key" type="password" autocomplete="new-password" data-1p-ignore data-lpignore="true" spellcheck="false" autocapitalize="off" placeholder="sk-ant-…"><button type="button" class="btn ghost sm reveal" data-for="key-input">보기</button></div>
     </div>
     <div id="gemini-box" class="pbox" hidden>
       <label for="gkey-input">Gemini API 키</label>
-      <input id="gkey-input" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…">
+      <div class="inline"><input id="gkey-input" class="key" type="password" autocomplete="new-password" data-1p-ignore data-lpignore="true" spellcheck="false" autocapitalize="off" placeholder="AIza…"><button type="button" class="btn ghost sm reveal" data-for="gkey-input">보기</button></div>
       <label for="gmodel">모델</label>
       <div class="inline">
         <select id="gmodel"></select>
@@ -54,7 +54,8 @@
       </div>
       <p class="muted small" id="gmodel-state"></p>
     </div>
-    <p class="muted small">키는 이 브라우저에만 저장</p>
+    <p class="small save-state" id="save-state" role="status"></p>
+    <p class="muted small">키는 이 브라우저에만 저장 · 새 키를 입력하고 저장하면 바뀝니다</p>
     <div class="actions">
       <button type="button" id="key-clear" class="btn ghost sm">삭제</button>
       <button type="button" id="key-close" class="btn ghost sm">닫기</button>

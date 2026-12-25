@@ -217,3 +217,9 @@ select {
   border: 1px solid var(--hair); border-radius: 12px; padding: 10px 12px; background: var(--canvas);
 }
 .ai-name { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 8px; }
+.save-state { margin: 10px 0 0; color: var(--muted); min-height: 0; }
+.save-state:empty { display: none; }
+.save-state.bad { color: var(--ng); }
+.reveal { flex: none; }
+.msg.error .link { color: var(--ng); text-decoration: underline; padding: 0; font-size: 14px; }
+.chat-form .btn { flex: none; white-space: nowrap; }
